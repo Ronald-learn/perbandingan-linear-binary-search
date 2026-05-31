@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Analisis Linear Search vs Binary Search</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+</head>
+<body>
+
+  <!-- ==========================
+       NAVBAR
+  =========================== -->
+  <nav class="navbar">
+    <div class="container navbar-content">
+
+      <h1 class="logo">
+        Algo<span>Metrics</span>
+      </h1>
+
+      <ul class="nav-links">
+        <li><a href="#dataset-section">Dataset</a></li>
+        <li><a href="#complexity-section">Kompleksitas</a></li>
+        <li><a href="#comparison-section">Perbandingan</a></li>
+        <li><a href="#benchmark-section">Benchmark</a></li>
+        <li><a href="#result-section">Hasil</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- ==========================
+       HERO
+  =========================== -->
+  <header class="hero">
+
+    <div class="container">
+
+      <p class="hero-badge">
+        Algoritma Lanjutan
+      </p>
+
+      <h2>
+        Analisis Empiris
+        <br>
+        Linear Search vs Binary Search
+      </h2>
+
+      <p class="hero-desc">
+        Menghubungkan teori <strong>Time Complexity</strong>,
+        <strong>Space Complexity</strong>,
+        <strong>Comparison Count</strong>,
+        dan benchmark aktual pada dataset mahasiswa.
+      </p>
+
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <!-- ==========================
+         PROGRESS
+    =========================== -->
+
+    <section class="progress-section">
+
+      <div class="progress-step active" id="step-upload">
+        <span>1</span>
+        Upload Dataset
+      </div>
+
+      <div class="progress-line"></div>
+
+      <div class="progress-step" id="step-summary">
+        <span>2</span>
+        Ringkasan Dataset
+      </div>
+
+      <div class="progress-line"></div>
+
+      <div class="progress-step" id="step-search">
+        <span>3</span>
+        Analisis
+      </div>
+
+      <div class="progress-line"></div>
+
+      <div class="progress-step" id="step-result">
+        <span>4</span>
+        Hasil
+      </div>
+
+    </section>
+
+    <!-- ==========================
+         DATASET
+    =========================== -->
+
+    <section
+      id="dataset-section"
+      class="card-section"
+    >
+
+      <div class="section-header">
+
+        <h3>Upload Dataset</h3>
+
+        <span class="badge">
+          Langkah 1
+        </span>
+
+      </div>
+
+      <div class="upload-card">
+
+        <div class="upload-title">
+          📂 Mulai Analisis Dataset
+        </div>
+
+        <p class="upload-subtitle">
+          Unggah file JSON berisi data mahasiswa untuk memulai perbandingan algoritma.
+        </p>
+
+        <div
+          class="file-upload-area"
+          id="file-upload-area"
+        >
+
+          <label
+            for="file-input"
+            class="file-label"
+          >
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="52"
+              height="52"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+
+            <span class="upload-main">
+              Klik untuk memilih file JSON
+            </span>
+
+            <span class="upload-sub">
+              atau drag & drop file di sini
+            </span>
+
+            <input
+              type="file"
+              id="file-input"
+              accept=".json"
+              hidden
+            >
+
+          </label>
+
+        </div>
+
+        <div
+          id="status-msg"
+          class="status-msg info"
+        >
+          Unggah dataset JSON untuk memulai.
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================
+         DATASET SUMMARY
+    =========================== -->
+
+    <section
+      id="summary-section"
+      class="card-section"
+    >
+
+      <div class="section-header">
+
+        <h3>Ringkasan Dataset</h3>
+
+        <span class="badge">
+          Dataset
+        </span>
+
+      </div>
+
+      <div class="summary-grid">
+
+        <div class="summary-card">
+          <span class="summary-label">Nama File</span>
+          <strong id="summary-file">
+            —
+          </strong>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">Jumlah Data</span>
+          <strong id="summary-count">
+            —
+          </strong>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">NIM Terkecil</span>
+          <strong id="summary-min-nim">
+            —
+          </strong>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">NIM Terbesar</span>
+          <strong id="summary-max-nim">
+            —
+          </strong>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================
+         INPUT NIM
+    =========================== -->
+
+    <section
+      id="search-section"
+      class="card-section"
+    >
+
+      <div class="section-header">
+
+        <h3>Pencarian Data Mahasiswa</h3>
+
+        <span class="badge">
+          Langkah 2
+        </span>
+
+      </div>
+
+      <div class="search-card">
+
+        <label
+          for="nim-input"
+          class="input-label"
+        >
+          Masukkan NIM yang ingin dicari
+        </label>
+
+        <input
+          type="text"
+          id="nim-input"
+          class="nim-input-large"
+          placeholder="Contoh: 20230001"
+          autocomplete="off"
+        >
+
+        <p class="input-helper">
+          Coba NIM yang ada maupun tidak ada dalam dataset untuk melihat perbedaan perilaku kedua algoritma.
+        </p>
+
+        <button
+          id="run-btn"
+          class="run-btn"
+          disabled
+        >
+          Jalankan Analisis
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================
+         TIME COMPLEXITY
+    =========================== -->
+
+    <section
+      id="complexity-section"
+      class="card-section"
+    >
+
+      <div class="section-header">
+
+        <h3>Time Complexity</h3>
+
+        <span class="badge">
+          Big-O
+        </span>
+
+      </div>
+
+      <div class="complexity-grid">
+
+        <div class="complexity-card linear">
+
+          <h4>Linear Search</h4>
+
+          <div class="complexity-row">
+            <span>Best Case</span>
+            <strong>O(1)</strong>
+          </div>
+
+          <div class="complexity-row">
+            <span>Average Case</span>
+            <strong>O(n)</strong>
+          </div>
+
+          <div class="complexity-row">
+            <span>Worst Case</span>
+            <strong>O(n)</strong>
+          </div>
+        </div>
+
+        <div class="complexity-card binary">
+
+          <h4>Binary Search</h4>
+
+          <div class="complexity-row">
+            <span>Best Case</span>
+            <strong>O(1)</strong>
+          </div>
+
+          <div class="complexity-row">
+            <span>Average Case</span>
+            <strong>O(log n)</strong>
+          </div>
+
+          <div class="complexity-row">
+            <span>Worst Case</span>
+            <strong>O(log n)</strong>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==========================
+         SPACE COMPLEXITY
+    =========================== -->
+
+    <section class="card-section">
+
+      <div class="section-header">
+
+        <h3>Space Complexity</h3>
+
+        <span class="badge">
+          Memori
+        </span>
+
+      </div>
+
+      <div class="complexity-grid">
+
+        <div class="complexity-card linear">
+
+          <h4>Linear Search</h4>
+
+          <div class="complexity-row">
+            <span>Space Complexity</span>
+            <strong>O(1)</strong>
+          </div>
+
+          <p>
+            Tidak membutuhkan struktur data tambahan selain variabel indeks.
+          </p>
+
+        </div>
+
+        <div class="complexity-card binary">
+
+          <h4>Binary Search</h4>
+
+          <div class="complexity-row">
+            <span>Space Complexity</span>
+            <strong>O(1)</strong>
+          </div>
+
+          <p class="note">
+            Data diurutkan terlebih dahulu sebagai
+            tahap pra-pemrosesan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================
+         COMPARISON COUNT
+    =========================== -->
+
+    <section
+      id="comparison-section"
+      class="card-section"
+    >
+
+      <div class="section-header">
+
+        <h3>Comparison Count</h3>
+
+        <span class="badge">
+          Metrik Utama
+        </span>
+
+      </div>
+
+      <div class="comparison-grid">
+
+        <div class="metric-card">
+
+          <span class="metric-title">
+            Linear Search
+          </span>
+
+          <div
+            id="linear-comparisons"
+            class="metric-value"
+          >
+            —
+          </div>
+
+          <p>
+            Jumlah perbandingan aktual yang dilakukan.
+          </p>
+
+        </div>
+
+        <div class="metric-card">
+
+          <span class="metric-title">
+            Binary Search
+          </span>
+
+          <div
+            id="binary-comparisons"
+            class="metric-value"
+          >
+            —
+          </div>
+
+          <p>
+            Jumlah perbandingan aktual yang dilakukan.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================
+         BENCHMARK
+    =========================== -->
+
+    <section
+      id="benchmark-section"
+      class="card-section"
+    >
+
+      <div class="section-header">
+
+        <h3>Benchmark Time</h3>
+
+        <span class="badge">
+          Empiris
+        </span>
+
+      </div>
+
+      <div class="benchmark-grid">
+
+        <div class="benchmark-card">
+
+          <h4>Linear Search</h4>
+
+          <div class="benchmark-stat">
+            Median:
+            <strong id="linear-median">—</strong>
+          </div>
+
+          <div class="benchmark-stat">
+            Min:
+            <strong id="linear-min">—</strong>
+          </div>
+
+          <div class="benchmark-stat">
+            Max:
+            <strong id="linear-max">—</strong>
+          </div>
+
+        </div>
+
+        <div class="benchmark-card">
+
+          <h4>Binary Search</h4>
+
+          <div class="benchmark-stat">
+            Median:
+            <strong id="binary-median">—</strong>
+          </div>
+
+          <div class="benchmark-stat">
+            Min:
+            <strong id="binary-min">—</strong>
+          </div>
+
+          <div class="benchmark-stat">
+            Max:
+            <strong id="binary-max">—</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================
+         HASIL
+    =========================== -->
+
+    <section
+      id="result-section"
+      class="card-section"
+    >
+
+      <div class="section-header">
+
+        <h3>Hasil Pencarian</h3>
+
+        <span
+          class="badge"
+          id="result-badge"
+        >
+          —
+        </span>
+
+      </div>
+
+      <div
+        id="result-card"
+        class="result-card"
+      >
+
+        <div class="result-grid">
+
+          <div class="result-item">
+            <span>NIM</span>
+            <strong id="result-nim">—</strong>
+          </div>
+
+          <div class="result-item">
+            <span>Nama</span>
+            <strong id="result-nama">—</strong>
+          </div>
+
+          <div class="result-item">
+            <span>Program Studi</span>
+            <strong id="result-prodi">—</strong>
+          </div>
+
+          <div class="result-item">
+            <span>Email</span>
+            <strong id="result-email">—</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================
+         Kesimpulan
+    =========================== -->
+
+    <section
+      id="interpretation-section"
+      class="card-section"
+    >
+
+      <div class="section-header">
+
+        <h3>Kesimpulan</h3>
+
+        <span class="badge">
+          Analisis
+        </span>
+
+      </div>
+
+      <div
+        id="interpretation-box"
+        class="interpretation-box"
+      >
+        <div class="interpretation-placeholder">
+          Jalankan analisis untuk melihat interpretasi otomatis.
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <p>
+      © 2026 Analisis Linear Search vs Binary Search
+      untuk Mata Kuliah Algoritma Lanjutan
+    </p>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
